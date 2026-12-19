@@ -81,7 +81,8 @@ const setLocalData = <T>(key: string, data: T): void => {
 export async function getProducts(): Promise<Product[]> {
   if (supabase) {
     const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
-    if (!error && data) return data as Product[];
+    if (error) throw error;
+    if (data) return data as Product[];
   }
   return getLocalData<Product[]>(KEYS.PRODUCTS, initialProducts);
 }
@@ -94,7 +95,8 @@ export async function getProductById(id: string): Promise<Product | null> {
 export async function saveProduct(product: Product): Promise<Product> {
   if (supabase) {
     const { data, error } = await supabase.from('products').upsert(product).select().single();
-    if (!error && data) return data as Product;
+    if (error) throw error;
+    if (data) return data as Product;
   }
   const products = await getProducts();
   const index = products.findIndex((p) => p.id === product.id);
@@ -112,7 +114,8 @@ export async function deleteProduct(id: string): Promise<boolean> {
     // Cascade: remove gallery references first
     await supabase.from('gallery').delete().eq('productId', id);
     const { error } = await supabase.from('products').delete().eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   // Local storage: delete product and cascade gallery references
   const products = await getProducts();
@@ -131,7 +134,8 @@ export async function deleteProduct(id: string): Promise<boolean> {
 export async function getCategories(): Promise<Category[]> {
   if (supabase) {
     const { data, error } = await supabase.from('categories').select('*').order('name');
-    if (!error && data) return data as Category[];
+    if (error) throw error;
+    if (data) return data as Category[];
   }
   return getLocalData<Category[]>(KEYS.CATEGORIES, initialCategories);
 }
@@ -139,7 +143,8 @@ export async function getCategories(): Promise<Category[]> {
 export async function saveCategory(category: Category): Promise<Category> {
   if (supabase) {
     const { data, error } = await supabase.from('categories').upsert(category).select().single();
-    if (!error && data) return data as Category;
+    if (error) throw error;
+    if (data) return data as Category;
   }
   const categories = await getCategories();
   const index = categories.findIndex((c) => c.id === category.id);
@@ -155,7 +160,8 @@ export async function saveCategory(category: Category): Promise<Category> {
 export async function deleteCategory(id: string): Promise<boolean> {
   if (supabase) {
     const { error } = await supabase.from('categories').delete().eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   const categories = await getCategories();
   const filtered = categories.filter((c) => c.id !== id);
@@ -167,7 +173,8 @@ export async function deleteCategory(id: string): Promise<boolean> {
 export async function getGalleryItems(): Promise<GalleryItem[]> {
   if (supabase) {
     const { data, error } = await supabase.from('gallery').select('*').order('id', { ascending: false });
-    if (!error && data) return data as GalleryItem[];
+    if (error) throw error;
+    if (data) return data as GalleryItem[];
   }
   return getLocalData<GalleryItem[]>(KEYS.GALLERY, initialGallery);
 }
@@ -196,7 +203,8 @@ export async function getResolvedGalleryItems(): Promise<ResolvedGalleryItem[]> 
 export async function saveGalleryItem(item: GalleryItem): Promise<GalleryItem> {
   if (supabase) {
     const { data, error } = await supabase.from('gallery').upsert(item).select().single();
-    if (!error && data) return data as GalleryItem;
+    if (error) throw error;
+    if (data) return data as GalleryItem;
   }
   const gallery = await getGalleryItems();
   const index = gallery.findIndex((g) => g.id === item.id);
@@ -212,7 +220,8 @@ export async function saveGalleryItem(item: GalleryItem): Promise<GalleryItem> {
 export async function deleteGalleryItem(id: string): Promise<boolean> {
   if (supabase) {
     const { error } = await supabase.from('gallery').delete().eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   const gallery = await getGalleryItems();
   const filtered = gallery.filter((g) => g.id !== id);
@@ -231,7 +240,8 @@ export async function getCategoryImage(categorySlug: string): Promise<string> {
 export async function getOffers(): Promise<Offer[]> {
   if (supabase) {
     const { data, error } = await supabase.from('offers').select('*').order('expiryDate');
-    if (!error && data) return data as Offer[];
+    if (error) throw error;
+    if (data) return data as Offer[];
   }
   return getLocalData<Offer[]>(KEYS.OFFERS, initialOffers);
 }
@@ -239,7 +249,8 @@ export async function getOffers(): Promise<Offer[]> {
 export async function saveOffer(offer: Offer): Promise<Offer> {
   if (supabase) {
     const { data, error } = await supabase.from('offers').upsert(offer).select().single();
-    if (!error && data) return data as Offer;
+    if (error) throw error;
+    if (data) return data as Offer;
   }
   const offers = await getOffers();
   const index = offers.findIndex((o) => o.id === offer.id);
@@ -255,7 +266,8 @@ export async function saveOffer(offer: Offer): Promise<Offer> {
 export async function deleteOffer(id: string): Promise<boolean> {
   if (supabase) {
     const { error } = await supabase.from('offers').delete().eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   const offers = await getOffers();
   const filtered = offers.filter((o) => o.id !== id);
@@ -267,7 +279,8 @@ export async function deleteOffer(id: string): Promise<boolean> {
 export async function getReviews(): Promise<Review[]> {
   if (supabase) {
     const { data, error } = await supabase.from('reviews').select('*').order('createdAt', { ascending: false });
-    if (!error && data) return data as Review[];
+    if (error) throw error;
+    if (data) return data as Review[];
   }
   return getLocalData<Review[]>(KEYS.REVIEWS, initialReviews);
 }
@@ -275,7 +288,8 @@ export async function getReviews(): Promise<Review[]> {
 export async function addReview(review: Review): Promise<Review> {
   if (supabase) {
     const { data, error } = await supabase.from('reviews').insert(review).select().single();
-    if (!error && data) return data as Review;
+    if (error) throw error;
+    if (data) return data as Review;
   }
   const reviews = await getReviews();
   reviews.unshift(review);
@@ -286,7 +300,8 @@ export async function addReview(review: Review): Promise<Review> {
 export async function approveReview(id: string): Promise<boolean> {
   if (supabase) {
     const { error } = await supabase.from('reviews').update({ approved: true }).eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   const reviews = await getReviews();
   const index = reviews.findIndex((r) => r.id === id);
@@ -301,7 +316,8 @@ export async function approveReview(id: string): Promise<boolean> {
 export async function deleteReview(id: string): Promise<boolean> {
   if (supabase) {
     const { error } = await supabase.from('reviews').delete().eq('id', id);
-    if (!error) return true;
+    if (error) throw error;
+    return true;
   }
   const reviews = await getReviews();
   const filtered = reviews.filter((r) => r.id !== id);
@@ -313,15 +329,17 @@ export async function deleteReview(id: string): Promise<boolean> {
 export async function getSettings(): Promise<BusinessSettings> {
   if (supabase) {
     const { data, error } = await supabase.from('settings').select('*').single();
-    if (!error && data) return data as BusinessSettings;
+    if (error) throw error;
+    if (data) return data as BusinessSettings;
   }
   return getLocalData<BusinessSettings>(KEYS.SETTINGS, initialSettings);
 }
 
 export async function saveSettings(settings: BusinessSettings): Promise<BusinessSettings> {
   if (supabase) {
-    const { data, error } = await supabase.from('settings').upsert(settings).select().single();
-    if (!error && data) return data as BusinessSettings;
+    const { data, error } = await supabase.from('settings').upsert({...settings,id:'global_settings'}).select().single();
+    if (error) throw error;
+    if (data) return data as BusinessSettings;
   }
   setLocalData(KEYS.SETTINGS, settings);
   return settings;

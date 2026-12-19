@@ -18,8 +18,8 @@
   --color-luxury-border: rgba(255, 255, 255, 0.06);
   --color-luxury-border-hover: rgba(255, 255, 255, 0.15);
   
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-sans: DM, system-ui, -apple-system, sans-serif;
+  --font-display: DM, system-ui, -apple-system, sans-serif;
   
   --animate-noise: noise 0.8s steps(4) infinite;
   --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;

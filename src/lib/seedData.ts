@@ -139,10 +139,7 @@ export const initialProducts: Product[] = [
     price: 349,
     originalPrice: 499,
     discount: 30,
-    images: [
-      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/1.webp'],
     stock: 100,
     featured: true,
     bestSeller: true,
@@ -157,10 +154,7 @@ export const initialProducts: Product[] = [
     price: 199,
     originalPrice: 299,
     discount: 33,
-    images: [
-      'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1572119363156-e211467a5db5?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/2.webp'],
     stock: 250,
     featured: true,
     bestSeller: false,
@@ -175,9 +169,7 @@ export const initialProducts: Product[] = [
     price: 299,
     originalPrice: 449,
     discount: 33,
-    images: [
-      'https://images.unsplash.com/photo-1517256064527-09c53b2d0bc6?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/8.webp'],
     stock: 150,
     featured: false,
     bestSeller: true,
@@ -192,9 +184,7 @@ export const initialProducts: Product[] = [
     price: 99,
     originalPrice: 149,
     discount: 33,
-    images: [
-      'https://images.unsplash.com/photo-1582139329536-e7284fece509?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/3.webp'],
     stock: 500,
     featured: true,
     bestSeller: false,
@@ -209,10 +199,7 @@ export const initialProducts: Product[] = [
     price: 549,
     originalPrice: 799,
     discount: 31,
-    images: [
-      'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1604085792782-8d92f276d7d8?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/4.webp'],
     stock: 80,
     featured: true,
     bestSeller: true,
@@ -227,9 +214,7 @@ export const initialProducts: Product[] = [
     price: 249,
     originalPrice: 399,
     discount: 37,
-    images: [
-      'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/5.webp'],
     stock: 120,
     featured: false,
     bestSeller: false,
@@ -239,14 +224,12 @@ export const initialProducts: Product[] = [
   {
     id: 'prod-7',
     name: 'Printed Ceramic Decorative Plate',
-    description: 'Stunning 8-inch customized ceramic plate with display stand. Highly detailed color print of photos, portraits, or traditional artwork. A elegant showpiece for living rooms and office shelves.',
+    description: 'Stunning 8-inch customized ceramic plate with display stand. Highly detailed color print of photos, portraits, or traditional artwork. An elegant showpiece for living rooms and office shelves.',
     category: 'plates',
     price: 399,
     originalPrice: 599,
     discount: 33,
-    images: [
-      'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/6.webp'],
     stock: 60,
     featured: false,
     bestSeller: false,
@@ -261,9 +244,7 @@ export const initialProducts: Product[] = [
     price: 999,
     originalPrice: 1499,
     discount: 33,
-    images: [
-      'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&auto=format&fit=crop&q=80',
-    ],
+    images: ['/media/7.webp'],
     stock: 30,
     featured: true,
     bestSeller: true,
@@ -274,12 +255,12 @@ export const initialProducts: Product[] = [
 
 // Gallery items now reference products by ID — no duplicate images or text
 export const initialGallery: GalleryItem[] = [
-  { id: 'gal-1', productId: 'prod-1', showcaseNote: 'Bulk t-shirt printing for Muddebihal College fest with high-quality DTF logo.' },
-  { id: 'gal-2', productId: 'prod-2', showcaseNote: 'Beautifully printed white ceramic photo mugs created for anniversary gifts.' },
-  { id: 'gal-3', productId: 'prod-4', showcaseNote: 'Engraved metal and wood keychains with business logo for marketing campaigns.' },
-  { id: 'gal-4', productId: 'prod-5', showcaseNote: 'Insulated steel bottles printed for fitness clubs in Karnataka.' },
-  { id: 'gal-5', productId: 'prod-6', showcaseNote: 'Black baseball caps customized with heat-transferred business typography.' },
-  { id: 'gal-6', productId: 'prod-7', showcaseNote: 'High gloss sublimation print on a ceramic display plate.' },
+  { id: 'gal-1', productId: 'prod-1', showcaseNote: '' },
+  { id: 'gal-2', productId: 'prod-2', showcaseNote: '' },
+  { id: 'gal-3', productId: 'prod-4', showcaseNote: '' },
+  { id: 'gal-4', productId: 'prod-5', showcaseNote: '' },
+  { id: 'gal-5', productId: 'prod-6', showcaseNote: '' },
+  { id: 'gal-6', productId: 'prod-7', showcaseNote: '' },
 ];
 
 export const initialOffers: Offer[] = [
@@ -294,7 +275,7 @@ export const initialOffers: Offer[] = [
     bannerText: '✨ Festive Season Sale: Use FESTIVE15 for 15% off all Personalized Photo Mugs & Keychains! ✨',
     popupBanner: true,
     countdownTimer: true,
-    enabled: true,
+    enabled: false,
   },
   {
     id: 'off-2',
@@ -307,7 +288,7 @@ export const initialOffers: Offer[] = [
     bannerText: '💼 Corporate Gifting Sale: Flat ₹1000 OFF on orders above ₹10,000 using CORP1000!',
     popupBanner: false,
     countdownTimer: false,
-    enabled: true,
+    enabled: false,
   },
 ];
 
@@ -318,7 +299,7 @@ export const initialReviews: Review[] = [
     role: 'Local Customer',
     rating: 5,
     comment: 'Ordered 20 custom t-shirts for our family reunion. The print quality is top-notch, colors are vibrant, and the fabric is extremely soft. Everyone loved it! Highly recommend SA Printing Solutions in Muddebihal.',
-    approved: true,
+    approved: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
   },
   {
@@ -327,7 +308,7 @@ export const initialReviews: Review[] = [
     role: 'College Student',
     rating: 5,
     comment: 'The thermochromic magic mug I ordered as a birthday gift for my best friend is just magical! The photo is crystal clear when hot water is poured. Thank you for the quick support on WhatsApp and swift delivery!',
-    approved: true,
+    approved: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 12).toISOString(),
   },
   {
@@ -336,7 +317,7 @@ export const initialReviews: Review[] = [
     role: 'Business Owner',
     rating: 5,
     comment: 'Highly professional corporate gifting work. We ordered 100 keychains and custom bottles with our brand logo printed on them. Outstanding laser engraving finish, and their rate is very competitive. Will order again.',
-    approved: true,
+    approved: false,
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 20).toISOString(),
   },
 ];
@@ -361,6 +342,6 @@ export const initialSettings: BusinessSettings = {
     metaTitle: 'SA Printing Solutions | Premium Custom Printing & Personalized Gifts in Muddebihal',
     metaDescription: 'Print your memories in style! We print high-quality custom T-Shirts, Photo Mugs, keychains, caps, plates, and water bottles. Bulk printing and corporate gifting options available. Based in Muddebihal, Karnataka.',
     keywords: ['custom printing', 'photo mugs', 'personalized gifts', 't-shirt printing', 'Muddebihal printing', 'keychain printing', 'corporate gifts karnataka', 'bulk t-shirt print'],
-    ogImage: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1200&auto=format&fit=crop&q=80',
+    ogImage: '/media/hero.webp',
   },
 };

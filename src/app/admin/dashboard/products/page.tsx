@@ -143,7 +143,7 @@ export default function ProductsManager() {
     if (imageUrl.trim()) images.push(imageUrl.trim());
     if (imageUrl2.trim()) images.push(imageUrl2.trim());
     if (images.length === 0) {
-      images.push('https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80'); // fallback default
+      images.push('/media/hero.webp'); // fallback default
     }
 
     const payload: Product = {

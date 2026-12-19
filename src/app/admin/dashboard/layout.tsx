@@ -18,7 +18,7 @@ import {
   X,
   UserCheck
 } from 'lucide-react';
-import { getSettings } from '@/lib/db';
+import { supabase, getSettings } from '@/lib/db';
 
 const menuItems = [
   { name: 'Overview', href: '/admin/dashboard', icon: LayoutDashboard },
@@ -41,15 +41,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   // Authenticate session on mount
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isLoggedIn = localStorage.getItem('sa_admin_logged_in');
-      if (isLoggedIn !== 'true') {
-        router.push('/admin/login');
-      } else {
-        setAuthenticated(true);
-      }
-    }
-
+    if (!supabase) {router.replace('/admin/login');return}
+    supabase.auth.getUser().then(({data})=>{
+      if(data.user?.app_metadata?.role==='admin') setAuthenticated(true);
+      else router.replace('/admin/login');
+    });
     async function loadLogo() {
       const s = await getSettings();
       if (s) {
@@ -63,8 +59,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     loadLogo();
   }, [router]);
 
-  const handleLogout = () => {
-    localStorage.removeItem('sa_admin_logged_in');
+  const handleLogout = async () => {
+    await supabase?.auth.signOut();
     router.push('/admin/login');
   };
 

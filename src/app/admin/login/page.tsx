@@ -17,12 +17,9 @@ export default function AdminLogin() {
 
   // Check if already logged in on mount
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isLoggedIn = localStorage.getItem('sa_admin_logged_in');
-      if (isLoggedIn === 'true') {
-        router.push('/admin/dashboard');
-      }
-    }
+    supabase?.auth.getUser().then(({data})=>{
+      if(data.user?.app_metadata?.role==='admin') router.replace('/admin/dashboard');
+    });
   }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -31,32 +28,17 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      // 1. Production Mode: If Supabase Auth is configured, use it
-      if (supabase && username.includes('@')) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: username,
-          password: password,
-        });
-
-        if (error) throw error;
-        if (data?.session) {
-          localStorage.setItem('sa_admin_logged_in', 'true');
-          setSuccess(true);
-          setTimeout(() => router.push('/admin/dashboard'), 1000);
-          return;
-        }
+      if (!supabase) throw new Error('Configure Supabase to enable administrator access.');
+      const {data,error}=await supabase.auth.signInWithPassword({email:username.trim(),password});
+      if(error) throw error;
+      if(data.user?.app_metadata?.role!=='admin'){
+        await supabase.auth.signOut();
+        throw new Error('Administrator access required.');
       }
-
-      // 2. Fallback Mode: Client-side local authentication bypass
-      if (username === 'admin' && password === 'saprinting@2026') {
-        localStorage.setItem('sa_admin_logged_in', 'true');
-        setSuccess(true);
-        setTimeout(() => router.push('/admin/dashboard'), 1000);
-      } else {
-        setErrorMsg('Invalid admin credentials. Use user: admin / pass: saprinting@2026');
-      }
-    } catch (err: any) {
-      setErrorMsg(err.message || 'An error occurred during authentication.');
+      setSuccess(true);
+      router.replace('/admin/dashboard');
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Authentication failed.');
     } finally {
       setLoading(false);
     }
@@ -93,7 +75,7 @@ export default function AdminLogin() {
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
               <label htmlFor="user" className="block text-[10px] uppercase font-bold text-white/40 tracking-wider mb-2">
-                Admin Username / Email
+                Administrator email
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-white/35 absolute left-4 top-1/2 transform -translate-y-1/2" />
@@ -103,7 +85,7 @@ export default function AdminLogin() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin or email"
+                  placeholder="Administrator email"
                   className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-xs text-white placeholder-white/20 focus:outline-none focus:border-brand-blue-light focus:bg-white/[0.08] transition-all"
                 />
               </div>
@@ -168,7 +150,7 @@ export default function AdminLogin() {
 
           {/* Credentials info helper badge */}
           <div className="mt-8 text-center text-[10px] text-white/30 font-sans border-t border-white/5 pt-4">
-            Default credentials for review: <strong className="text-white/60">admin / saprinting@2026</strong>
+            Use your authorised Supabase account.
           </div>
         </motion.div>
       </div>
