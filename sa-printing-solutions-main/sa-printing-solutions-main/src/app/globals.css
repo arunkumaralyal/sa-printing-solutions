@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  
+  --color-brand-blue: #0056b3;
+  --color-brand-blue-light: #0076f7;
+  --color-brand-blue-dark: #003a7a;
+  
+  --color-brand-orange: #ff5e00;
+  --color-brand-orange-light: #ff7f32;
+  --color-brand-orange-dark: #cc4b00;
+  
+  --color-luxury-black: #050505;
+  --color-luxury-card: #0c0c0e;
+  --color-luxury-card-hover: #141418;
+  --color-luxury-border: rgba(255, 255, 255, 0.06);
+  --color-luxury-border-hover: rgba(255, 255, 255, 0.15);
+  
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
+  
+  --animate-noise: noise 0.8s steps(4) infinite;
+  --animate-pulse-slow: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 4s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #0c0c0e;
+    --card-foreground: #ffffff;
+    --popover: #0c0c0e;
+    --popover-foreground: #ffffff;
+    --primary: #0056b3;
+    --primary-foreground: #ffffff;
+    --secondary: #141418;
+    --secondary-foreground: #ffffff;
+    --muted: #88888e;
+    --muted-foreground: #88888e;
+    --accent: #ff5e00;
+    --accent-foreground: #ffffff;
+    --destructive: #ea3838;
+    --destructive-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgba(255, 255, 255, 0.08);
+    --ring: #0056b3;
+    --radius: 0.75rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes noise {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -4%); }
+  20% { transform: translate(-6%, 2%); }
+  30% { transform: translate(4%, -10%); }
+  40% { transform: translate(-2%, 10%); }
+  50% { transform: translate(-6%, 4%); }
+  60% { transform: translate(6%, 0); }
+  70% { transform: translate(0, 6%); }
+  80% { transform: translate(2%, 14%); }
+  90% { transform: translate(-4%, 4%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.02) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+}
+
+.glass-admin {
+  background: rgba(10, 10, 12, 0.7) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c1c22 !important;
+  border-radius: 4px;
+  border: 2px solid #000000 !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c2c35 !important;
+}
+
+/* Text Reveal Effects */
+.reveal-text {
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.5) 100%) !important;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- PERFORMANCE LAYER OPTIMIZATIONS --- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Force hardware GPU acceleration layers for moving visual assets */
+.accelerate-gpu {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* Fallback backdrop blurs on high-density touchscreen devices to boost mobile scrolling */
+@media (hover: none) and (pointer: coarse) {
+  .glass, .glass-premium, .glass-admin {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(12, 12, 14, 0.96) !important;
+  }
+}
+
+/* --- PREMIUM APPLE LIQUID GLASS UI --- */
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 4px 12px 0 rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.liquid-glass::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  ) !important;
+  transform: rotate(-45deg) translate(-30%, -30%) !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+.liquid-glass:hover::before {
+  transform: rotate(-45deg) translate(30%, 30%) !important;
+}
+
+.liquid-glass:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 24px 0 rgba(0, 0, 0, 0.4),
+    0 2px 4px 0 rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+.liquid-glass:active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 8px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Brand Highlight Liquid Glass */
+.liquid-glass-brand {
+  background: linear-gradient(135deg, rgba(0, 86, 179, 0.2) 0%, rgba(255, 94, 0, 0.2) 100%) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 15px 0 rgba(0, 86, 179, 0.15),
+    0 4px 15px 0 rgba(255, 94, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.liquid-glass-brand::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  ) !important;
+  transform: rotate(-45deg) translate(-30%, -30%) !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+.liquid-glass-brand:hover::before {
+  transform: rotate(-45deg) translate(30%, 30%) !important;
+}
+
+.liquid-glass-brand:hover {
+  background: linear-gradient(135deg, rgba(0, 86, 179, 0.35) 0%, rgba(255, 94, 0, 0.35) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 24px 0 rgba(0, 86, 179, 0.25),
+    0 8px 24px 0 rgba(255, 94, 0, 0.15) !important;
+  transform: translateY(-1px) !important;
+}
+
+.liquid-glass-brand:active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 8px 0 rgba(0, 86, 179, 0.15) !important;
+}
+
+/* Green Glow WhatsApp Liquid Glass */
+.liquid-glass-whatsapp {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.1) 0%, rgba(37, 211, 102, 0.25) 100%) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(37, 211, 102, 0.35) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 15px 0 rgba(37, 211, 102, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.liquid-glass-whatsapp::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  ) !important;
+  transform: rotate(-45deg) translate(-30%, -30%) !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
+}
+
+.liquid-glass-whatsapp:hover::before {
+  transform: rotate(-45deg) translate(30%, 30%) !important;
+}
+
+.liquid-glass-whatsapp:hover {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.25) 0%, rgba(37, 211, 102, 0.4) 100%) !important;
+  border-color: rgba(37, 211, 102, 0.55) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 24px 0 rgba(37, 211, 102, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+.liquid-glass-whatsapp:active {
+  transform: translateY(1px) scale(0.95) !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 8px 0 rgba(37, 211, 102, 0.2) !important;
+}
+
+/* Fallback overrides for touchscreens to disable heavy backdrop blurs / hover gloss */
+@media (hover: none) and (pointer: coarse) {
+  .liquid-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(30, 30, 35, 0.95) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  .liquid-glass-brand {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: linear-gradient(135deg, rgb(0, 56, 115) 0%, rgb(180, 66, 0) 100%) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+  .liquid-glass-whatsapp {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #25D366 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  }
+  .liquid-glass::before, .liquid-glass-brand::before, .liquid-glass-whatsapp::before {
+    display: none !important;
+  }
+}
+
+
